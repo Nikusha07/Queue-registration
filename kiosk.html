@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>რიგის აპარატი / TICKET KIOSK</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            /* 🎨 ტელევიზორისა და ინდექსის იდენტური ღია ცისფერი/ნაცრისფერი გრადიენტი */
+            background: linear-gradient(135deg, #d1d2d3 0%, #2ec4e9 50%, #cfd8e2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* იდეალურად ანაწილებს ჰედერს, ცენტრს და ფუტერს */
+            align-items: center;
+            position: relative;
+        }
+
+        /* 🔝 ზედა ზოლი - სრულად დინამიკური სიმაღლე */
+        .header {
+            width: 100%;
+            height: 15vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 0 4vw;
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* ლოგოების დაზღვეული თეთრი წრეები (როგორც ტელევიზორზე) */
+        .logo-container {
+            position: absolute;
+            width: 6.5vw;
+            height: 6.5vw;
+            max-width: 90px;
+            max-height: 90px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .logo-container-left { left: 4vw; }
+        .logo-container-right { right: 4vw; }
+
+        .logo-container img {
+            height: 75%;
+            width: 75%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: brightness(1.1);
+        }
+
+        /* 🏥 ორენოვანი ბრენდირებული სათაური */
+        .hospital-title {
+            text-align: center;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .title-geo {
+            font-size: 2.4vw;
+            font-weight: 700;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        .title-eng {
+            font-size: 1.5vw;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        /* 🎯 ცენტრალური ნაწილი ღილაკისთვის */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            position: relative;
+            width: 100%;
+            height: 73vh;
+            padding: 2vh 2vw;
+        }
+
+        /* ფონური Watermark ლოგო */
+        .watermark {
+            position: absolute;
+            width: 40vw;
+            opacity: .025;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 🎫 ნეონის მწვანე დიდი ღილაკი კონტრასტისთვის */
+        .btn-ticket {
+            background: #00ffcc;
+            color: #104469; /* კორპორატიული მუქი ლურჯი ტექსტი */
+            border: none;
+            width: 55vw;
+            height: 22vh;
+            font-size: 3.8vw;
+            font-weight: 900;
+            border-radius: 25px;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.4),
+                        0 15px 35px rgba(0, 0, 0, 0.15);
+            transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .btn-ticket span {
+            font-size: 2vw;
+            font-weight: normal;
+            margin-top: 10px;
+            color: rgba(16, 68, 105, 0.85);
+        }
+        .hospital-title span span {
+                    color: #00eeff;
+                }
+
+        /* ეფექტი თითის დაჭერისას */
+        .btn-ticket:active {
+            transform: scale(0.96);
+            background: #00e6b8;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3),
+                        0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 📥 ქვედა ზოლი (ფუტერი) */
+        .footer {
+            width: 100%;
+            height: 12vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8vw;
+            font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.02);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            padding: 0 2vw;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-container logo-container-left">
+            <img src="logo.jpeg" alt="Hospital Logo">
+        </div>
+        
+    <div class="hospital-title">
+        <span class="title-geo">წმ. მიქაელის საუნივერსიტეტო <span>ჰოსპიტალი</span></span>
+        <span class="title-eng">St. Michael's University <span>Hospital</span></span>
+    </div>
+        <div class="logo-container logo-container-right">
+            <img src="EUlogo.jpg" alt="University Logo">
+        </div>
+    </div>
+
+    <div class="main-content">
+        <img src="logo.png" class="watermark">
+        
+        <button class="btn-ticket" onclick="window.location.href='print.php'">
+            🎫 აიღეთ ბილეთი<br>
+            <span>TAKE A TICKET</span>
+        </button>
+    </div>
+
+    <div class="footer">
+        გთხოვთ დააჭიროთ ღილაკს და აიღოთ ჩეკი / Please press the button and take a ticket
+    </div>
+
+</body>
+</html>
